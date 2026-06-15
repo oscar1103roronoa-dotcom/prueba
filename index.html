@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bar Los Toneles – Tradición valenciana en pleno centro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rojo:    #8B1A1A;
+      --rojo-suave: #A52A2A;
+      --beige:   #F5EFE0;
+      --beige-oscuro: #E8DCC8;
+      --marron:  #5C3D1E;
+      --marron-claro: #8B6540;
+      --blanco:  #FDFAF4;
+      --texto:   #2C1A0E;
+      --gris:    #6B5B4E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--blanco);
+      color: var(--texto);
+      font-weight: 300;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(44, 26, 14, 0.96);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--beige); letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--beige-oscuro); text-decoration: none;
+      font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(30,10,5,0.62) 0%, rgba(30,10,5,0.3) 60%, rgba(30,10,5,0.72) 100%),
+        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 100px 24px 60px;
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--beige-oscuro); margin-bottom: 20px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: #fff; line-height: 1.1; margin-bottom: 20px;
+    }
+    .hero-title em { font-style: italic; color: #e8c090; }
+    .hero-eslogan {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--beige-oscuro); font-weight: 300;
+      letter-spacing: 0.06em; margin-bottom: 44px;
+    }
+    .btn {
+      display: inline-block; padding: 14px 36px;
+      background: var(--rojo); color: #fff;
+      text-decoration: none; font-size: 0.82rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: 2px solid var(--rojo); transition: all 0.25s;
+    }
+    .btn:hover { background: transparent; color: #fff; border-color: #fff; }
+    .btn-outline {
+      background: transparent; border-color: var(--beige-oscuro); color: var(--beige-oscuro);
+      margin-left: 12px;
+    }
+    .btn-outline:hover { background: var(--beige-oscuro); color: var(--texto); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex; align-items: center; gap: 16px;
+      margin: 0 auto 48px; max-width: 260px;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--marron-claro); opacity: 0.4;
+    }
+    .divider-icon { color: var(--rojo); font-size: 1.1rem; }
+
+    /* ── SECCIONES ── */
+    section { padding: 90px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--rojo); margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--marron); margin-bottom: 40px; line-height: 1.2;
+    }
+
+    /* ── HISTORIA ── */
+    #historia { background: var(--beige); }
+    .historia-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .historia-img {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover;
+      filter: sepia(15%) contrast(1.05);
+    }
+    .historia-texto p {
+      font-size: 1.05rem; line-height: 1.85; color: var(--gris);
+      margin-bottom: 20px;
+    }
+    .historia-texto p strong { color: var(--marron); font-weight: 700; }
+    .firma {
+      margin-top: 32px; font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1.2rem; color: var(--rojo-suave);
+    }
+
+    /* ── MENÚ ── */
+    #menu { background: var(--blanco); }
+    .menu-categorias {
+      display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px;
+    }
+    .cat-btn {
+      padding: 8px 20px; border: 1px solid var(--marron-claro);
+      background: none; cursor: pointer; font-family: 'Lato', sans-serif;
+      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--marron); transition: all 0.2s;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--rojo); border-color: var(--rojo); color: #fff;
+    }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;
+    }
+    .menu-item {
+      border-left: 3px solid var(--beige-oscuro); padding: 16px 20px;
+      transition: border-color 0.2s;
+    }
+    .menu-item:hover { border-color: var(--rojo); }
+    .menu-item-nombre {
+      font-family: 'Playfair Display', serif; font-size: 1.05rem;
+      color: var(--marron); margin-bottom: 6px;
+    }
+    .menu-item-desc { font-size: 0.88rem; color: var(--gris); line-height: 1.6; }
+    .menu-item-precio {
+      margin-top: 10px; font-weight: 700; color: var(--rojo); font-size: 0.95rem;
+    }
+
+    /* ── GALERÍA ── */
+    #galeria { background: var(--marron); padding: 90px 24px; }
+    #galeria .section-title { color: var(--beige); }
+    #galeria .section-label { color: #e8c090; }
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 220px 220px;
+      gap: 10px;
+    }
+    .galeria-grid .g1 { grid-column: 1 / 3; grid-row: 1 / 3; }
+    .galeria-grid img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s, filter 0.4s; overflow: hidden;
+      filter: sepia(10%);
+    }
+    .galeria-grid > div { overflow: hidden; }
+    .galeria-grid > div:hover img { transform: scale(1.05); filter: sepia(0%); }
+
+    /* ── RESERVAS ── */
+    #reservas { background: var(--beige); }
+    .reservas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+    .reservas-info h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.4rem;
+      color: var(--marron); margin-bottom: 20px;
+    }
+    .reservas-info p { color: var(--gris); line-height: 1.8; margin-bottom: 12px; }
+    .horario-tabla { width: 100%; border-collapse: collapse; margin-top: 24px; }
+    .horario-tabla td {
+      padding: 10px 0; border-bottom: 1px solid var(--beige-oscuro);
+      font-size: 0.92rem; color: var(--gris);
+    }
+    .horario-tabla td:first-child { color: var(--marron); font-weight: 700; width: 55%; }
+    form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--marron); }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; margin-top: 6px;
+      border: 1px solid var(--beige-oscuro); background: var(--blanco);
+      font-family: 'Lato', sans-serif; font-size: 0.95rem; color: var(--texto);
+      outline: none; transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--rojo); }
+    textarea { resize: vertical; min-height: 90px; }
+    .btn-submit {
+      padding: 14px; background: var(--rojo); color: #fff;
+      border: none; cursor: pointer; font-family: 'Lato', sans-serif;
+      font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: background 0.25s;
+    }
+    .btn-submit:hover { background: var(--marron); }
+    .form-aviso {
+      font-size: 0.78rem; color: var(--gris); text-align: center;
+    }
+    .success-msg {
+      display: none; background: #e8f5e9; border: 1px solid #a5d6a7;
+      padding: 16px; text-align: center; color: #2e7d32; font-size: 0.95rem;
+    }
+
+    /* ── UBICACIÓN ── */
+    #ubicacion { background: var(--blanco); }
+    .ubicacion-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .mapa-placeholder {
+      width: 100%; aspect-ratio: 4/3;
+      background: var(--beige-oscuro);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: var(--gris);
+      border: 1px solid var(--beige-oscuro);
+    }
+    .mapa-placeholder iframe { width: 100%; height: 100%; border: none; }
+    .ubicacion-datos p {
+      font-size: 1rem; color: var(--gris); line-height: 1.8; margin-bottom: 16px;
+    }
+    .ubicacion-datos strong { color: var(--marron); }
+    .badge-zona {
+      display: inline-block; padding: 6px 14px;
+      background: var(--rojo); color: #fff;
+      font-size: 0.75rem; letter-spacing: 0.1em; margin-bottom: 20px;
+    }
+
+    /* ── CONTACTO ── */
+    #contacto { background: var(--marron); padding: 90px 24px; text-align: center; }
+    #contacto .section-title { color: var(--beige); }
+    #contacto .section-label { color: #e8c090; }
+    .contacto-grid {
+      display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+      margin-top: 40px;
+    }
+    .contacto-item { color: var(--beige-oscuro); }
+    .contacto-item .ci-label {
+      font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #e8c090; margin-bottom: 8px;
+    }
+    .contacto-item a { color: var(--beige); text-decoration: none; font-size: 1.05rem; }
+    .contacto-item a:hover { text-decoration: underline; }
+    .contacto-item p { font-size: 1.05rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--texto); padding: 28px 24px; text-align: center;
+      color: var(--gris); font-size: 0.8rem;
+    }
+    footer span { color: var(--beige-oscuro); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .historia-grid, .reservas-grid, .ubicacion-grid { grid-template-columns: 1fr; }
+      .galeria-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .galeria-grid .g1 { grid-column: 1 / 3; grid-row: auto; }
+      .form-row { grid-template-columns: 1fr; }
+      .contacto-grid { gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Los Toneles</div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#historia">Historia</a></li>
+    <li><a href="#menu">Carta</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#reservas">Reservas</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <p class="hero-eyebrow">Desde 1978 · Valencia · Ciutat Vella</p>
+  <h1 class="hero-title">Bar <em>Los</em> Toneles</h1>
+  <p class="hero-eslogan">Tradición valenciana en pleno centro.</p>
+  <div>
+    <a href="#reservas" class="btn">Reservar mesa</a>
+    <a href="#menu" class="btn btn-outline">Ver carta</a>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section id="historia">
+  <div class="section-inner">
+    <div class="historia-grid">
+      <img
+        class="historia-img"
+        src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&q=80"
+        alt="Interior del Bar Los Toneles"
+      />
+      <div class="historia-texto">
+        <p class="section-label">Nuestra historia</p>
+        <h2 class="section-title">Un rincón valenciano<br/>de toda la vida</h2>
+        <p>
+          Bar Los Toneles lleva décadas siendo uno de esos lugares donde el tiempo parece detenerse.
+          Situado en el corazón de la <strong>Ciutat Vella</strong>, junto a la icónica Plaza del Ayuntamiento,
+          nació con la vocación de ser el punto de encuentro del barrio: un sitio donde el café de la mañana
+          tiene el mismo protagonismo que la tapa del mediodía.
+        </p>
+        <p>
+          La especialidad de la casa siempre ha sido la <strong>cocina española tradicional</strong>:
+          tapas caseras, bocadillos generosos y el que muchos consideran el mejor
+          <strong>bocadillo de calamares de Valencia</strong>. Recetas que no cambian porque no necesitan cambiar.
+        </p>
+        <p>
+          Aquí no encontrarás fusión ni vanguardia. Encontrarás producto de calidad, trato cercano
+          y la certeza de que, cuando cruzas la puerta, estás en buenas manos.
+        </p>
+        <p class="firma">— La familia Los Toneles</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<section id="menu">
+  <div class="section-inner">
+    <p class="section-label">Carta</p>
+    <h2 class="section-title">Lo que hacemos bien</h2>
+    <div class="menu-categorias">
+      <button class="cat-btn active" onclick="filtrarMenu('todos', this)">Todo</button>
+      <button class="cat-btn" onclick="filtrarMenu('tapas', this)">Tapas</button>
+      <button class="cat-btn" onclick="filtrarMenu('bocadillos', this)">Bocadillos</button>
+      <button class="cat-btn" onclick="filtrarMenu('raciones', this)">Raciones</button>
+      <button class="cat-btn" onclick="filtrarMenu('bebidas', this)">Bebidas</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="section-inner">
+    <p class="section-label">Galería</p>
+    <h2 class="section-title">El ambiente de Los Toneles</h2>
+    <div class="galeria-grid">
+      <div class="g1">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Interior" />
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Tapas" />
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=600&q=80" alt="Bocadillo" />
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=600&q=80" alt="Barra" />
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600&q=80" alt="Plato" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVAS -->
+<section id="reservas">
+  <div class="section-inner">
+    <p class="section-label">Reservas</p>
+    <h2 class="section-title">Reserva tu mesa</h2>
+    <div class="reservas-grid">
+      <div class="reservas-info">
+        <h3>Horario</h3>
+        <p>Puedes reservar mesa para cualquier día de la semana. Confirmamos tu reserva por teléfono o email en menos de 2 horas.</p>
+        <table class="horario-tabla">
+          <tr><td>Lunes – Jueves</td><td>9:00 – 23:00</td></tr>
+          <tr><td>Viernes</td><td>9:00 – 23:30</td></tr>
+          <tr><td>Sábado</td><td>9:00 – 23:30</td></tr>
+          <tr><td>Domingo</td><td>9:00 – 23:00</td></tr>
+        </table>
+        <p style="margin-top:20px; font-size:0.85rem;">* Horarios orientativos. Confirmar disponibilidad antes de la visita.</p>
+      </div>
+      <div>
+        <div class="success-msg" id="successMsg">
+          ✓ ¡Reserva recibida! Te confirmaremos en breve por teléfono o email.
+        </div>
+        <form id="reservaForm">
+          <div class="form-row">
+            <div>
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" placeholder="Tu nombre" required />
+            </div>
+            <div>
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" placeholder="612 345 678" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="fecha">Fecha</label>
+              <input type="date" id="fecha" required />
+            </div>
+            <div>
+              <label for="hora">Hora</label>
+              <select id="hora" required>
+                <option value="">Selecciona</option>
+                <option>13:00</option><option>13:30</option><option>14:00</option>
+                <option>14:30</option><option>15:00</option><option>20:00</option>
+                <option>20:30</option><option>21:00</option><option>21:30</option>
+                <option>22:00</option><option>22:30</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="personas">Número de personas</label>
+            <select id="personas" required>
+              <option value="">Selecciona</option>
+              <option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6</option>
+              <option>Más de 6 (consultar)</option>
+            </select>
+          </div>
+          <div>
+            <label for="notas">Notas o alergias (opcional)</label>
+            <textarea id="notas" placeholder="Ej: cumpleaños, intolerancia al gluten..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Solicitar reserva</button>
+          <p class="form-aviso">Confirmación en menos de 2 horas en horario de apertura.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section id="ubicacion">
+  <div class="section-inner">
+    <p class="section-label">Dónde estamos</p>
+    <h2 class="section-title">Fácil de encontrar,<br/>difícil de olvidar</h2>
+    <div class="ubicacion-grid">
+      <div class="mapa-placeholder">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d773.5!2d-0.37618!3d39.46984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd604f4b9f3d5b9d%3A0x0!2sC%2F+de+Ribera%2C+17%2C+Ciutat+Vella%2C+46002+Val%C3%A8ncia!5e0!3m2!1ses!2ses!4v1"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div class="ubicacion-datos">
+        <span class="badge-zona">Ciutat Vella · Centro histórico</span>
+        <p><strong>Dirección</strong><br/>C/ de Ribera, 17<br/>Ciutat Vella, 46002 València</p>
+        <p><strong>Referencias</strong><br/>Junto a la Plaza del Ayuntamiento y la Plaza de Toros. A 2 minutos a pie del metro <em>Colón</em>.</p>
+        <p><strong>Aparcamiento</strong><br/>Parking público en Plaza del Ayuntamiento y C/ Barcas.</p>
+        <a href="https://maps.google.com/?q=C/+de+Ribera+17+Valencia" target="_blank" class="btn" style="display:inline-block; margin-top:8px;">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-inner">
+    <p class="section-label">Contacto</p>
+    <h2 class="section-title">Estamos aquí para ayudarte</h2>
+    <div class="contacto-grid">
+      <div class="contacto-item">
+        <p class="ci-label">Teléfono</p>
+        <a href="tel:+34963000000">+34 963 000 000</a>
+      </div>
+      <div class="contacto-item">
+        <p class="ci-label">Email</p>
+        <a href="mailto:hola@barlostoneles.es">hola@barlostoneles.es</a>
+      </div>
+      <div class="contacto-item">
+        <p class="ci-label">Dirección</p>
+        <p>C/ de Ribera, 17 · 46002 València</p>
+      </div>
+      <div class="contacto-item">
+        <p class="ci-label">Redes sociales</p>
+        <a href="#">Instagram</a> &nbsp;·&nbsp; <a href="#">Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Bar Los Toneles</span> · C/ de Ribera, 17, València · Todos los derechos reservados</p>
+</footer>
+
+<script>
+  // ── MENÚ DATA ──
+  const platos = [
+    { cat: 'tapas', nombre: 'Patatas bravas', desc: 'Con salsa casera picante y alioli valenciano.', precio: '3,50 €' },
+    { cat: 'tapas', nombre: 'Croquetas de jamón', desc: 'Bechamel cremosa, jamón ibérico, rebozado crujiente.', precio: '4,00 €' },
+    { cat: 'tapas', nombre: 'Champiñones al ajillo', desc: 'Salteados con ajo, perejil y un toque de vino blanco.', precio: '3,80 €' },
+    { cat: 'tapas', nombre: 'Tortilla española', desc: 'Casera, con o sin cebolla, al punto que prefiereas.', precio: '3,50 €' },
+    { cat: 'bocadillos', nombre: 'Bocadillo de calamares', desc: 'La estrella de Los Toneles. Anillas tiernas, pan crujiente, salsa de la casa.', precio: '5,50 €' },
+    { cat: 'bocadillos', nombre: 'Bocadillo de jamón', desc: 'Jamón serrano en pan de barra recién horneado.', precio: '4,50 €' },
+    { cat: 'bocadillos', nombre: 'Bocadillo de lomo con pimientos', desc: 'Lomo a la plancha, pimientos asados y alioli.', precio: '5,00 €' },
+    { cat: 'raciones', nombre: 'Pulpo a la gallega', desc: 'Con pimentón de La Vera, aceite de oliva y cachelos.', precio: '12,00 €' },
+    { cat: 'raciones', nombre: 'Gambas al ajillo', desc: 'Gambas frescas en cazuela de barro, aceite y guindilla.', precio: '10,50 €' },
+    { cat: 'raciones', nombre: 'Tabla de embutidos', desc: 'Selección de ibéricos: lomo, chorizo, salchichón y jamón.', precio: '14,00 €' },
+    { cat: 'bebidas', nombre: 'Cerveza artesana valenciana', desc: 'Rubia de barril, producción local.', precio: '2,50 €' },
+    { cat: 'bebidas', nombre: 'Vino de la casa', desc: 'Blanco, tinto o rosado. Denominación de origen Valencia.', precio: '2,00 €' },
+    { cat: 'bebidas', nombre: 'Horchata valenciana', desc: 'Fresca, de chufa auténtica. Solo en temporada.', precio: '2,50 €' },
+  ];
+
+  function renderMenu(filtro) {
+    const grid = document.getElementById('menuGrid');
+    const items = filtro === 'todos' ? platos : platos.filter(p => p.cat === filtro);
+    grid.innerHTML = items.map(p => `
+      <div class="menu-item">
+        <div class="menu-item-nombre">${p.nombre}</div>
+        <div class="menu-item-desc">${p.desc}</div>
+        <div class="menu-item-precio">${p.precio}</div>
+      </div>
+    `).join('');
+  }
+
+  function filtrarMenu(cat, btn) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMenu(cat);
+  }
+
+  renderMenu('todos');
+
+  // ── RESERVA FORM → AIRTABLE ──
+  const AIRTABLE_TOKEN   = 'pat79ReSsDWRxuTjm.411decb9be81dcc662d201b8e4cb8cc72ccb6bb9ab8a2e8d3e91f3abf66573fa';
+  const AIRTABLE_BASE_ID = 'appEUJIec4ntcgWD2';
+  const AIRTABLE_TABLE   = 'tblmldOvOjHfrSQ17';
+
+  async function enviarReserva(e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+
+    const hora     = document.getElementById('hora').value;
+    const personas = document.getElementById('personas').value;
+    const notas    = document.getElementById('notas').value;
+    const detalles = 'Hora: ' + hora + ' | Personas: ' + personas + (notas ? ' | Notas: ' + notas : '');
+
+    const payload = {
+      records: [{
+        fields: {
+          'Nombre del Cliente':     document.getElementById('nombre').value,
+          'Telefono del Cliente':   document.getElementById('telefono').value,
+          'Fecha de Reserva':       document.getElementById('fecha').value,
+          'Detalles de la Reserva': detalles,
+          'Estado de la Reserva':   'Pendiente',
+          'Origen de Reserva':      'Web'
+        }
+      }]
+    };
+
+    try {
+      const res = await fetch(
+        'https://api.airtable.com/v0/' + AIRTABLE_BASE_ID + '/' + AIRTABLE_TABLE,
+        {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + AIRTABLE_TOKEN,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        }
+      );
+
+      if (res.ok) {
+        document.getElementById('reservaForm').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } else {
+        const err = await res.json();
+        alert('Error: ' + JSON.stringify(err));
+        btn.textContent = 'Error al enviar. Intentalo de nuevo.';
+        btn.disabled = false;
+      }
+    } catch (error) {
+      alert('Error de red: ' + error.message);
+      btn.textContent = 'Error de conexion. Intentalo de nuevo.';
+      btn.disabled = false;
+    }
+  }
+
+  document.getElementById('reservaForm').addEventListener('submit', function(e) {
+    enviarReserva(e);
+  });
+</script>
+
+</body>
+</html>
